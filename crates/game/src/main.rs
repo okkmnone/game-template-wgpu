@@ -1,3 +1,7 @@
+#![cfg_attr(false, no_std)]
+#![forbid(unsafe_code)]
+#![forbid(unused_imports)]
+#![deny(clippy::pedantic)]
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use anyhow::{Context, Result};
