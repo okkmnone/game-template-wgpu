@@ -1,7 +1,7 @@
 [package]
-name = "kit"
+name = "engine"
 edition.workspace = true
-publish = false
+publish.workspace = true
 version.workspace = true
 
 [dependencies]

@@ -1,9 +1,9 @@
 [package]
 name = "game"
 edition.workspace = true
-publish = false
+publish.workspace = true
 version.workspace = true
 
 [dependencies]
 anyhow.workspace = true
-kit = { path = "../kit" }
+engine = { path = "../engine" }

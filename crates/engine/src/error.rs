@@ -1,6 +1,6 @@
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
-pub enum KitError {
+pub enum EngineError {
     #[error(transparent)]
     IoError(#[from] std::io::Error),
 
@@ -8,4 +8,4 @@ pub enum KitError {
     SerdeJsonError(#[from] serde_json::Error),
 }
 
-pub type Result<T> = std::result::Result<T, KitError>;
+pub type Result<T> = std::result::Result<T, EngineError>;
