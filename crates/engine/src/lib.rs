@@ -3,7 +3,6 @@
 #![cfg_attr(docsrs, allow(unused_attributes))]
 #![forbid(rustdoc::missing_crate_level_docs)]
 //#![warn(rustdoc::missing_doc_code_examples)]
-#![forbid(unused_imports)]
 #![deny(clippy::join_absolute_paths)]
 #![deny(clippy::missing_safety_doc)]
 //#![deny(clippy::pedantic)]
@@ -17,7 +16,6 @@
     mismatched_lifetime_syntaxes,
     unused_qualifications
 )]
-//#![deny(missing_docs)]
 #![deny(unused_doc_comments)]
 #![deny(unsafe_code)]
 #![warn(
@@ -30,6 +28,8 @@
     clippy::derive_partial_eq_without_eq,
     clippy::empty_structs_with_brackets
 )]
+#![warn(missing_docs)]
+#![warn(unused_imports)]
 #![allow(clippy::module_name_repetitions)]
 #![allow(clippy::too_many_arguments)]
 #![allow(clippy::cast_lossless)]
