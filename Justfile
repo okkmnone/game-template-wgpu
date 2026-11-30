@@ -13,5 +13,5 @@ fmt:
 debug: fmt
     cargo run
 
-release:
+release: fmt
     cargo run --release
