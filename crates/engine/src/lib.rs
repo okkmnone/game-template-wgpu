@@ -41,8 +41,7 @@
 
 pub mod config;
 pub mod error;
-
-pub use glam;
+pub mod math;
 
 use crate::{config::Config, error::Result};
 
