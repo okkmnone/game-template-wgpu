@@ -1,1 +1,1 @@
-pub struct Vector3(glam::Vec3);
+pub type Vector3 = glam::Vec3;
