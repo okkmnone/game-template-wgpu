@@ -19,7 +19,7 @@ fix:
     cargo fix --allow-dirty
 
 fmt:
-    cargo +nightly fmt
+    cargo fmt
 
 verify:
     cargo test --workspace --all-features
