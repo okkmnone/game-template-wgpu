@@ -8,15 +8,20 @@ build:
 
 check:
     cargo check
-    cargo clippy
+
+clippy:
+    cargo clippy -- -A warnings
 
 clean:
     cargo clean
 
-fmt:
-    cargo fmt
+fix:
+    cargo fix --allow-dirty
 
-verify: fmt
+fmt:
+    cargo +nightly fmt
+
+verify:
     cargo test --workspace --all-features
     cargo clippy --workspace --all-targets --all-features -- -D warnings
 

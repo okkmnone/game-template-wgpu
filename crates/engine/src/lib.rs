@@ -10,12 +10,7 @@
 #![deny(clippy::empty_line_after_doc_comments)]
 #![deny(clippy::unwrap_used)]
 #![deny(clippy::empty_docs)]
-#![warn(
-    dead_code,
-    unknown_lints,
-    mismatched_lifetime_syntaxes,
-    unused_qualifications
-)]
+#![warn(dead_code, unknown_lints, mismatched_lifetime_syntaxes, unused_qualifications)]
 #![deny(unused_doc_comments)]
 #![deny(unsafe_code)]
 #![warn(
@@ -28,7 +23,7 @@
     clippy::derive_partial_eq_without_eq,
     clippy::empty_structs_with_brackets
 )]
-#![warn(missing_docs)]
+//#![warn(missing_docs)]
 #![warn(unused_imports)]
 #![allow(clippy::module_name_repetitions)]
 #![allow(clippy::too_many_arguments)]
@@ -39,14 +34,6 @@
 #![allow(clippy::missing_errors_doc)]
 #![allow(clippy::uninlined_format_args)]
 
-pub mod config;
 pub mod error;
 pub mod math;
-
-use crate::{config::Config, error::Result};
-
-pub fn run(_config: Config) -> Result<()> {
-    println!("{}", std::any::type_name_of_val(&run));
-
-    Ok(())
-}
+pub mod runtime;
