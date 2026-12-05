@@ -14,6 +14,7 @@ pub enum EngineError {
 }
 
 #[derive(Debug, thiserror::Error)]
+#[non_exhaustive]
 pub enum CrateError {
     #[error("General error: {0}")]
     General(&'static str),
