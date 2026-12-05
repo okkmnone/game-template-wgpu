@@ -1,4 +1,4 @@
-pub(crate) use sealed::{ExternalError, StdError};
+pub(crate) use pri_mod::{ExternalError, StdError};
 
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
@@ -23,8 +23,7 @@ pub enum CrateError {
     LostDevice,
 }
 
-/// sealed struct: todo macro crate?
-mod sealed {
+mod pri_mod {
     #[derive(Debug, thiserror::Error)]
     pub enum StdError {
         #[error("{0}")]
