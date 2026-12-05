@@ -10,7 +10,12 @@
 #![deny(clippy::empty_line_after_doc_comments)]
 #![deny(clippy::unwrap_used)]
 #![deny(clippy::empty_docs)]
-#![warn(dead_code, unknown_lints, mismatched_lifetime_syntaxes, unused_qualifications)]
+#![warn(
+    dead_code,
+    unknown_lints,
+    mismatched_lifetime_syntaxes,
+    unused_qualifications
+)]
 #![deny(unused_doc_comments)]
 #![deny(unsafe_code)]
 #![warn(

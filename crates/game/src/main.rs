@@ -26,12 +26,14 @@ fn main() -> Result<()> {
             Ok(content) => content,
             Err(e) => {
                 let config = Config::default();
-                let contents = ron::ser::to_string_pretty(&config, ron::ser::PrettyConfig::default())?;
+                let contents =
+                    ron::ser::to_string_pretty(&config, ron::ser::PrettyConfig::default())?;
                 fs::write(&path, contents)?;
                 return Err(e);
             }
         };
-        Config::new(&content).with_context(|| format!("Failed to load configuration from {}", path.display()))?
+        Config::new(&content)
+            .with_context(|| format!("Failed to load configuration from {}", path.display()))?
     };
     run(config)?;
 

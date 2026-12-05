@@ -33,7 +33,10 @@ struct App {
 
 impl App {
     pub fn new(config: Config) -> Self {
-        Self { config, state: None }
+        Self {
+            config,
+            state: None,
+        }
     }
 }
 
