@@ -1,6 +1,6 @@
 # game-template-wgpu
 
-A wgpu desktop game scaffold.
+A rust wgpu desktop game scaffold.
 
 Proudly built with amazing crates.
 
