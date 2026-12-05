@@ -6,6 +6,7 @@ use winit::window::Window;
 use crate::{
     error::{CrateError, EngineError, Result},
     runtime::state::vertex::{INDICES, VERTICES, Vertex},
+    util,
 };
 
 pub(super) struct WgpuState {
@@ -24,7 +25,6 @@ pub(super) struct WgpuState {
 impl WgpuState {
     pub(super) async fn new(window: Arc<Window>) -> Result<Self> {
         let (surface, device, queue, config) = {
-            let is_srgb = |x: &&wgpu::TextureFormat| x.remove_srgb_suffix() != **x;
             let size = window.inner_size();
 
             let instance = wgpu::Instance::new(wgpu::InstanceDescriptor {
@@ -64,7 +64,7 @@ impl WgpuState {
             let surface_format = surface_caps
                 .formats
                 .iter()
-                .find(is_srgb)
+                .find(|x| util::is_srgb(*x))
                 .copied()
                 .unwrap_or(surface_caps.formats[0]);
             let config = wgpu::SurfaceConfiguration {
