@@ -14,6 +14,8 @@ use engine::{
 };
 
 fn main() -> Result<()> {
+    env_logger::init();
+
     let config = {
         let path = PathBuf::from(default_config_file!());
         let content = match fs::read_to_string(&path).context(concat!(

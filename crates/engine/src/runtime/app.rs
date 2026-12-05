@@ -15,7 +15,6 @@ use crate::{
 };
 
 pub fn run(config: Config) -> Result<()> {
-    env_logger::init();
     log::info!("{} : {:#?}", std::any::type_name_of_val(&run), config);
 
     let event_loop = EventLoop::with_user_event().build()?;

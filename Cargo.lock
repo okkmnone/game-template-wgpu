@@ -450,7 +450,6 @@ name = "engine"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
- "env_logger",
  "glam",
  "log",
  "pollster",
@@ -570,6 +569,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "engine",
+ "env_logger",
  "ron",
 ]
 
@@ -2267,9 +2267,9 @@ dependencies = [
 
 [[package]]
 name = "wgpu"
-version = "31.0.0"
+version = "31.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "58932c617aef83594ccdcb5ae9622432eba7b75b56bdedec92fc37e81658c49f"
+checksum = "317ad7329421c30fe5a69a906f730dc07af8a20df6341d9289fcff9af7a9b4cf"
 dependencies = [
  "arrayvec",
  "bitflags 2.13.2",
