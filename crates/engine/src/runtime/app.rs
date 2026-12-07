@@ -55,9 +55,8 @@ impl ApplicationHandler<State> for App {
             Ok(())
         };
 
-        match inner() {
-            Ok(_) => {}
-            Err(_e) => {}
+        if let Err(e) = inner() {
+            log::error!("{}", e);
         }
     }
 
