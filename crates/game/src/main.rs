@@ -17,7 +17,7 @@ use engine::{
 };
 
 #[derive(Parser, Debug)]
-#[command(name = "untitled_game", version, about = "Game Harness")]
+#[command(version, about = "Game Harness")]
 struct GameCliArgs {
     /// Flatten engine arguments directly into the game's CLI
     #[command(flatten)]
