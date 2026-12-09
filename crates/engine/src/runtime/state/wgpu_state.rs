@@ -5,7 +5,7 @@ use winit::window::Window;
 
 use crate::{
     error::{CrateError, EngineError, Result},
-    runtime::state::vertex::{INDICES, VERTICES, Vertex},
+    runtime::render::vertex::{INDICES, VERTICES, Vertex},
     util,
 };
 

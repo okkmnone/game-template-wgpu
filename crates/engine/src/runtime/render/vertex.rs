@@ -1,12 +1,12 @@
 #[repr(C)]
 #[derive(Copy, Clone, Debug, bytemuck::Pod, bytemuck::Zeroable)]
-pub(super) struct Vertex {
+pub(crate) struct Vertex {
     position: [f32; 3],
     color: [f32; 3],
 }
 
 impl Vertex {
-    pub(super) fn desc() -> wgpu::VertexBufferLayout<'static> {
+    pub(crate) fn desc() -> wgpu::VertexBufferLayout<'static> {
         wgpu::VertexBufferLayout {
             array_stride: size_of::<Vertex>() as wgpu::BufferAddress,
             step_mode: wgpu::VertexStepMode::Vertex,
@@ -26,7 +26,7 @@ impl Vertex {
     }
 }
 
-pub(super) const VERTICES: &[Vertex] = &[
+pub(crate) const VERTICES: &[Vertex] = &[
     Vertex {
         position: [0.0, 0.5, 0.0],
         color: [1.0, 0.0, 0.0],
@@ -41,4 +41,4 @@ pub(super) const VERTICES: &[Vertex] = &[
     },
 ];
 
-pub(super) const INDICES: &[u16] = &[0, 1, 2];
+pub(crate) const INDICES: &[u16] = &[0, 1, 2];
