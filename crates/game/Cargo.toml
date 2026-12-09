@@ -6,6 +6,7 @@ version.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+clap = { workspace = true, features = ["derive"] }
 engine = { path = "../engine" }
 env_logger.workspace = true
 ron.workspace = true

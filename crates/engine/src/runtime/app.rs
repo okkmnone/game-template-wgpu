@@ -11,15 +11,20 @@ use winit::{
 
 use crate::{
     error::Result,
-    runtime::{config::Config, state::state::State},
+    runtime::{config::Config, harness::cli_args::EngineCliArgs, state::state::State},
 };
 
-pub fn run(config: Config) -> Result<()> {
-    log::info!("{} : {:#?}", std::any::type_name_of_val(&run), config);
+pub fn run(args: EngineCliArgs, config: Config) -> Result<()> {
+    log::info!(
+        "{}:\n{:#?}\n{:#?}",
+        std::any::type_name_of_val(&run),
+        args,
+        config
+    );
 
     let event_loop = EventLoop::with_user_event().build()?;
     {
-        let mut app = App::new(config);
+        let mut app = App::new(args, config);
         event_loop.run_app(&mut app)?;
     }
 
@@ -27,13 +32,15 @@ pub fn run(config: Config) -> Result<()> {
 }
 
 struct App {
+    args: EngineCliArgs,
     config: Config,
     state: Option<State>,
 }
 
 impl App {
-    pub fn new(config: Config) -> Self {
+    pub fn new(args: EngineCliArgs, config: Config) -> Self {
         Self {
+            args,
             config,
             state: None,
         }

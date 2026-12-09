@@ -64,7 +64,7 @@ impl WgpuState {
             let surface_format = surface_caps
                 .formats
                 .iter()
-                .find(|x| util::is_srgb(*x))
+                .find(|x| util::is_srgb(x))
                 .copied()
                 .unwrap_or(surface_caps.formats[0]);
             let config = wgpu::SurfaceConfiguration {
@@ -85,7 +85,9 @@ impl WgpuState {
         let render_pipeline = {
             let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
                 label: Some("Shader"),
-                source: wgpu::ShaderSource::Wgsl(include_str!("../../shaders/shader.wgsl").into()),
+                source: wgpu::ShaderSource::Wgsl(
+                    include_str!("../render/shaders/shader.wgsl").into(),
+                ),
             });
 
             let render_pipeline_layout =
@@ -95,7 +97,7 @@ impl WgpuState {
                     immediate_size: 0,
                 });
 
-            let render_pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+            device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
                 label: Some("Render Pipeline"),
                 layout: Some(&render_pipeline_layout),
                 vertex: wgpu::VertexState {
@@ -141,9 +143,7 @@ impl WgpuState {
                 multiview_mask: None,
                 // Useful for optimizing shader compilation on Android
                 cache: None,
-            });
-
-            render_pipeline
+            })
         };
 
         let (vertex_buffer, index_buffer, num_indices) = {
@@ -194,8 +194,8 @@ impl WgpuState {
         }
 
         let output = match self.surface.get_current_texture() {
-            wgpu::CurrentSurfaceTexture::Success(surface_texture) => surface_texture,
-            wgpu::CurrentSurfaceTexture::Suboptimal(surface_texture) => surface_texture,
+            wgpu::CurrentSurfaceTexture::Suboptimal(surface_texture)
+            | wgpu::CurrentSurfaceTexture::Success(surface_texture) => surface_texture,
             wgpu::CurrentSurfaceTexture::Timeout
             | wgpu::CurrentSurfaceTexture::Occluded
             | wgpu::CurrentSurfaceTexture::Validation => {
