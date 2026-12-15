@@ -64,8 +64,8 @@ impl WgpuState {
             let surface_format = surface_caps
                 .formats
                 .iter()
-                .find(|x| util::is_srgb(x))
                 .copied()
+                .find(|f| f.is_srgb())
                 .unwrap_or(surface_caps.formats[0]);
             let config = wgpu::SurfaceConfiguration {
                 usage: wgpu::TextureUsages::RENDER_ATTACHMENT,
