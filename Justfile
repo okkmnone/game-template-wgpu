@@ -1,4 +1,4 @@
-set windows-shell := ["cmd.exe", "/c"]
+set shell := ["bash", "-cu"]
 
 _default:
     just --list

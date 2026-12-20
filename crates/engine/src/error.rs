@@ -70,8 +70,8 @@ mod pri_mod {
         ($($err:ty),*) => {
             $(
                 impl From<$err> for crate::error::EngineError {
-                    fn from(e: $err) -> Self {
-                        crate::error::EngineError::External(ExternalError::Wgpu(e.into()))
+                    fn from(value: $err) -> Self {
+                        crate::error::EngineError::External(ExternalError::Wgpu(value.into()))
                     }
                 }
             )*
@@ -81,8 +81,8 @@ mod pri_mod {
         ($($err:ty),*) => {
             $(
                 impl From<$err> for crate::error::EngineError {
-                    fn from(e: $err) -> Self {
-                        crate::error::EngineError::External(ExternalError::Winit(e.into()))
+                    fn from(value: $err) -> Self {
+                        crate::error::EngineError::External(ExternalError::Winit(value.into()))
                     }
                 }
             )*
@@ -97,8 +97,8 @@ mod pri_mod {
     layer2_error_winit!(winit::error::EventLoopError, winit::error::OsError);
 
     impl From<ron::de::SpannedError> for crate::error::EngineError {
-        fn from(e: ron::de::SpannedError) -> Self {
-            crate::error::EngineError::External(ExternalError::Ron(e))
+        fn from(value: ron::de::SpannedError) -> Self {
+            crate::error::EngineError::External(ExternalError::Ron(value))
         }
     }
 }
