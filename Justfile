@@ -9,11 +9,11 @@ build:
 check:
     cargo check
 
-clippy:
-    cargo clippy -- -A warnings
-
 clean:
     cargo clean
+
+clippy:
+    cargo clippy -- -A warnings
 
 fix:
     cargo fix --allow-dirty
@@ -21,12 +21,12 @@ fix:
 fmt:
     cargo fmt
 
-verify:
-    cargo test --workspace --all-features
-    cargo clippy --workspace --all-targets --all-features -- -D warnings
-
 debug: fmt
     cargo run
 
 release: fmt
     cargo run --release
+
+verify:
+    cargo test --workspace --all-features
+    cargo clippy --workspace --all-targets --all-features -- -D warnings
