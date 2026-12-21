@@ -4,6 +4,11 @@ edition.workspace = true
 publish.workspace = true
 version.workspace = true
 
+[features]
+default = ["desktop"]
+client = ["engine/client"]
+desktop = ["client", "engine/desktop", "engine/dev-mode"]
+
 [dependencies]
 anyhow.workspace = true
 clap = { workspace = true, features = ["derive"] }

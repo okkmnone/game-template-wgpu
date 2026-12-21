@@ -21,11 +21,11 @@ fix:
 fmt:
     cargo fmt
 
-debug: fmt
-    cargo run
+debug pkg='game' *args: fmt
+    cargo run -p {{ pkg }} -- {{ args }}
 
-release: fmt
-    cargo run --release
+release pkg='game' *args: fmt
+    cargo run --release -p {{ pkg }} -- {{ args }}
 
 verify:
     cargo test --workspace --all-features
