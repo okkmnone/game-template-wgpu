@@ -5,3 +5,16 @@ opt-level = 1
 [profile.dev.package."*"]
 debug = "none"
 opt-level = 3
+
+[profile.release]
+debug = "line-tables-only"
+overflow-checks = false
+strip = "symbols"
+
+[profile.retail]
+inherits = "release"
+codegen-units = 1
+debug = "none"
+lto = "fat"
+opt-level = 3
+panic = "abort"
