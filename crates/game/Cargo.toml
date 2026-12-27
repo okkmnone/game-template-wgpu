@@ -5,9 +5,10 @@ publish.workspace = true
 version.workspace = true
 
 [features]
-default = ["desktop"]
+default = ["desktop", "dev-mode"]
 client = ["engine/client"]
 desktop = ["client", "engine/desktop", "engine/dev-mode"]
+dev-mode = ["engine/dev-mode"]
 
 [dependencies]
 anyhow.workspace = true
