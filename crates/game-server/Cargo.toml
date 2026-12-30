@@ -5,3 +5,5 @@ publish.workspace = true
 version.workspace = true
 
 [dependencies]
+anyhow.workspace = true
+game = { path = "../game", default-features = false, features = ["server"] }

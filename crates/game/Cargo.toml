@@ -9,6 +9,7 @@ default = ["desktop", "dev-mode"]
 client = ["engine/client"]
 desktop = ["client", "engine/desktop", "engine/dev-mode"]
 dev-mode = ["engine/dev-mode"]
+server = ["engine/server"]
 
 [dependencies]
 anyhow.workspace = true

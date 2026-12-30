@@ -10,6 +10,7 @@ client = ["headless"]
 desktop = ["client", "dep:bytemuck", "dep:cosmic-text", "dep:wgpu", "dep:winit"]
 dev-mode = []
 headless = ["dep:glam", "dep:thiserror"]
+server = ["headless"]
 
 [dependencies]
 bytemuck = { version = "1.25.2", features = ["derive"], optional = true }
