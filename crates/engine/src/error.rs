@@ -103,4 +103,4 @@ mod pri_mod {
     }
 }
 
-pub type Result<T> = std::result::Result<T, EngineError>;
+pub type Result<T, E = EngineError> = std::result::Result<T, E>;
